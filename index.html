@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tutti gli episodi di Uova Sode e Noci, il podcast di Riccardo Lolli.">
+  <title>Uova Sode e Noci - Riccardo Lolli</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #222;
+      background: #fff;
+    }
+
+    body {
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+
+    h1 {
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    .episodio {
+      margin-bottom: 35px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #111;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .data {
+      margin-bottom: 10px;
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    iframe {
+      width: 100%;
+      height: 140px;
+      margin-top: 10px;
+      border: 0;
+      border-radius: 6px;
+    }
+
+    .stato {
+      padding: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Uova Sode e Noci: gli episodi</h1>
+    <div id="lista-episodi" aria-live="polite" aria-busy="true">
+      <p class="stato">Caricamento episodi in corso...</p>
+    </div>
+  </main>
+
+  <script>
+    async function caricaEpisodi() {
+      const contenitore = document.getElementById('lista-episodi');
+      const query = encodeURIComponent('uploader:riccardo_lolli AND mediatype:audio');
+      const url = `https://archive.org/advancedsearch.php?q=${query}&fl[]=identifier,title,description,publicdate&sort[]=publicdate+desc&rows=50&output=json`;
+
+      try {
+        const risposta = await fetch(url);
+        if (!risposta.ok) {
+          throw new Error(`Richiesta non riuscita: ${risposta.status}`);
+        }
+
+        const dati = await risposta.json();
+        const episodi = dati?.response?.docs;
+        if (!Array.isArray(episodi)) {
+          throw new Error('Risposta di Archive.org non valida');
+        }
+
+        if (episodi.length === 0) {
+          contenitore.textContent = '';
+          const messaggio = document.createElement('p');
+          messaggio.className = 'stato';
+          messaggio.textContent = 'Nessun episodio trovato al momento.';
+          contenitore.append(messaggio);
+          return;
+        }
+
+        const elenco = document.createDocumentFragment();
+        episodi.forEach((episodio, index) => {
+          const articolo = document.createElement('article');
+          articolo.className = 'episodio';
+
+          if (index === 0) {
+            const badge = document.createElement('span');
+            badge.className = 'badge';
+            badge.textContent = 'ULTIMO EPISODIO';
+            articolo.append(badge, document.createElement('br'));
+          }
+
+          const titolo = document.createElement('h2');
+          titolo.textContent = episodio.title || episodio.identifier || 'Episodio senza titolo';
+          articolo.append(titolo);
+
+          const data = document.createElement('div');
+          data.className = 'data';
+          if (episodio.publicdate) {
+            const dataValida = new Date(episodio.publicdate);
+            if (!Number.isNaN(dataValida.getTime())) {
+              data.textContent = dataValida.toLocaleDateString('it-IT');
+            }
+          }
+          articolo.append(data);
+
+          if (episodio.description) {
+            const descrizione = document.createElement('p');
+            descrizione.textContent = episodio.description;
+            articolo.append(descrizione);
+          }
+
+          if (episodio.identifier) {
+            const player = document.createElement('iframe');
+            player.src = `https://archive.org/embed/${encodeURIComponent(episodio.identifier)}`;
+            player.title = `Player audio: ${episodio.title || episodio.identifier}`;
+            player.loading = 'lazy';
+            player.allowFullscreen = true;
+            articolo.append(player);
+          }
+
+          elenco.append(articolo);
+        });
+
+        contenitore.replaceChildren(elenco);
+      } catch (errore) {
+        const messaggio = document.createElement('p');
+        messaggio.className = 'stato';
+        messaggio.textContent = 'Errore nel caricamento degli episodi da Archive.org. Riprova più tardi.';
+        contenitore.replaceChildren(messaggio);
+        console.error('Impossibile caricare gli episodi:', errore);
+      } finally {
+        contenitore.setAttribute('aria-busy', 'false');
+      }
+    }
+
+    caricaEpisodi();
+  </script>
+</body>
+</html>
