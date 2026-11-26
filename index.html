@@ -3,70 +3,165 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Tutti gli episodi di Uova Sode e Noci, il podcast di Riccardo Lolli.">
-  <title>Uova Sode e Noci - Riccardo Lolli</title>
+  <meta name="description" content="Tutti gli episodi di Uova Sode & Noci, il podcast di Riccardo Lolli.">
+  <meta name="theme-color" content="#191714">
+  <title>Uova Sode &amp; Noci</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: light;
-      font-family: system-ui, sans-serif;
-      color: #222;
-      background: #fff;
+      color-scheme: dark;
+      --ink: #e9e1d1;
+      --muted: #a49b8b;
+      --paper: #191714;
+      --panel: #211e19;
+      --line: #393329;
+      --accent: #c49357;
+      --accent-soft: #30271d;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
     }
 
+    * { box-sizing: border-box; }
+
     body {
-      max-width: 720px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
+      min-height: 100vh;
+      margin: 0;
+      padding: 72px 24px 48px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(196, 147, 87, 0.09), transparent 42rem),
+        var(--paper);
+      line-height: 1.7;
+    }
+
+    main {
+      width: min(100%, 740px);
+      margin: 0 auto;
+    }
+
+    .masthead {
+      margin-bottom: 56px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .eyebrow, .badge, .data, .footer-note {
+      font-family: 'DM Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .eyebrow {
+      margin: 0 0 17px;
+      color: var(--accent);
+      font-size: 0.68rem;
+    }
+
+    h1, h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 500;
     }
 
     h1 {
-      border-bottom: 2px solid #eee;
-      padding-bottom: 10px;
+      margin: 0;
+      font-size: clamp(2.6rem, 8vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+
+    h1 span { color: var(--accent); font-style: italic; }
+
+    .intro {
+      max-width: 430px;
+      margin: 20px auto 0;
+      color: var(--muted);
+      font-size: 0.98rem;
     }
 
     .episodio {
-      margin-bottom: 35px;
-      padding-bottom: 25px;
-      border-bottom: 1px solid #eee;
+      position: relative;
+      margin: 0 0 24px;
+      padding: 30px 32px 28px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.018), transparent 60%), var(--panel);
     }
 
     .badge {
       display: inline-block;
-      margin-bottom: 8px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: #111;
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 700;
+      margin: 0 0 13px;
+      padding: 5px 9px;
+      border: 1px solid rgba(196, 147, 87, 0.38);
+      color: var(--accent);
+      font-size: 0.62rem;
+    }
+
+    h2 {
+      margin: 0 0 5px;
+      font-size: clamp(1.55rem, 4vw, 2rem);
+      line-height: 1.25;
     }
 
     .data {
-      margin-bottom: 10px;
-      color: #666;
-      font-size: 0.9rem;
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.65rem;
+    }
+
+    .descrizione {
+      color: #c6bdad;
+      white-space: pre-line;
     }
 
     iframe {
+      display: block;
       width: 100%;
       height: 140px;
-      margin-top: 10px;
-      border: 0;
-      border-radius: 6px;
+      margin-top: 20px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: #171512;
     }
 
     .stato {
-      padding: 12px 0;
+      padding: 25px 0;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    footer {
+      padding-top: 22px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .footer-note { font-size: 0.62rem; }
+
+    @media (max-width: 540px) {
+      body { padding: 46px 16px 32px; }
+      .masthead { margin-bottom: 34px; padding-bottom: 25px; }
+      .episodio { padding: 23px 20px; }
     }
   </style>
 </head>
 <body>
   <main>
-    <h1>Uova Sode e Noci: gli episodi</h1>
-    <div id="lista-episodi" aria-live="polite" aria-busy="true">
+    <header class="masthead">
+      <p class="eyebrow">Podcast · Riccardo Lolli</p>
+      <h1>Uova Sode <span>&amp;</span> Noci</h1>
+      <p class="intro">Storie, idee e conversazioni. Ascolta tutti gli episodi.</p>
+    </header>
+
+    <section id="lista-episodi" aria-label="Episodi" aria-live="polite" aria-busy="true">
       <p class="stato">Caricamento episodi in corso...</p>
-    </div>
+    </section>
+
+    <footer><span class="footer-note">Uova Sode &amp; Noci</span></footer>
   </main>
 
   <script>
@@ -77,22 +172,17 @@
 
       try {
         const risposta = await fetch(url);
-        if (!risposta.ok) {
-          throw new Error(`Richiesta non riuscita: ${risposta.status}`);
-        }
+        if (!risposta.ok) throw new Error(`Richiesta non riuscita: ${risposta.status}`);
 
         const dati = await risposta.json();
         const episodi = dati?.response?.docs;
-        if (!Array.isArray(episodi)) {
-          throw new Error('Risposta di Archive.org non valida');
-        }
+        if (!Array.isArray(episodi)) throw new Error('Risposta di Archive.org non valida');
 
         if (episodi.length === 0) {
-          contenitore.textContent = '';
           const messaggio = document.createElement('p');
           messaggio.className = 'stato';
           messaggio.textContent = 'Nessun episodio trovato al momento.';
-          contenitore.append(messaggio);
+          contenitore.replaceChildren(messaggio);
           return;
         }
 
@@ -104,8 +194,8 @@
           if (index === 0) {
             const badge = document.createElement('span');
             badge.className = 'badge';
-            badge.textContent = 'ULTIMO EPISODIO';
-            articolo.append(badge, document.createElement('br'));
+            badge.textContent = 'Ultimo episodio';
+            articolo.append(badge);
           }
 
           const titolo = document.createElement('h2');
@@ -116,14 +206,13 @@
           data.className = 'data';
           if (episodio.publicdate) {
             const dataValida = new Date(episodio.publicdate);
-            if (!Number.isNaN(dataValida.getTime())) {
-              data.textContent = dataValida.toLocaleDateString('it-IT');
-            }
+            if (!Number.isNaN(dataValida.getTime())) data.textContent = dataValida.toLocaleDateString('it-IT');
           }
           articolo.append(data);
 
           if (episodio.description) {
             const descrizione = document.createElement('p');
+            descrizione.className = 'descrizione';
             descrizione.textContent = episodio.description;
             articolo.append(descrizione);
           }
